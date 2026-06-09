@@ -1,0 +1,223 @@
+/* ============================================================
+   SKILLS SECTION — skills.css
+   Link after style.css: <link rel="stylesheet" href="skills.css">
+   ============================================================ */
+
+#skills {
+    background: var(--tone-4);
+    color: var(--w1);
+    padding: 5rem 2rem;
+}
+
+/* ── Wrapper ── */
+.skills-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* ── Header ── */
+.skills-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+}
+
+.skills-title {
+    text-align: center;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--cloud-milk);
+}
+
+.skills-subtitle {
+    font-size: clamp(0.88rem, 1.5vw, 1rem);
+    color: var(--w4);
+    font-style: italic;
+    max-width: 55ch;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* ============================================================
+   CATEGORY TABS
+   ============================================================ */
+.skills-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.skill-tab-btn {
+    background: transparent;
+    border: 1px solid var(--feldgrau);
+    border-radius: 2rem;
+    padding: 0.4rem 1.1rem;
+    color: var(--w4);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease,
+                background 0.2s ease, transform 0.15s ease;
+    outline: none;
+}
+
+.skill-tab-btn:hover {
+    border-color: var(--antique-brass);
+    color: var(--wheat);
+    transform: translateY(-1px);
+}
+
+.skill-tab-btn.active {
+    background: var(--antique-brass);
+    border-color: var(--antique-brass);
+    color: var(--b1);
+}
+
+/* ============================================================
+   SKILLS GRID
+   ============================================================ */
+.skills-grid {
+    display: grid;
+    /* Auto-fill: min 240px per card, grow to fill space */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+/* ── Individual skill card ── */
+.skill-card {
+    background: var(--b2);
+    border: 1px solid var(--feldgrau);
+    border-radius: 0.75rem;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: border-color 0.2s ease, transform 0.2s ease,
+                box-shadow 0.2s ease;
+    /* Entrance animation triggered by JS */
+    animation: cardIn 0.3s ease both;
+}
+
+.skill-card:hover {
+    border-color: var(--antique-brass);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Cards filtered out — hidden via JS class */
+.skill-card.hidden {
+    display: none;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Card top row: icon + name + level ── */
+.skill-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.skill-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    /* Keep emoji rendering crisp */
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.skill-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--cloud-milk);
+    flex: 1;
+}
+
+.skill-level-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--antique-brass);
+    white-space: nowrap;
+}
+
+/* ── Progress bar ── */
+.skill-bar {
+    height: 4px;
+    background: var(--b3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    width: 0;                       /* starts at 0, animated by JS */
+    background: linear-gradient(
+        90deg,
+        var(--green) 0%,
+        var(--antique-brass) 100%
+    );
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   PUNCHLINE
+   ============================================================ */
+.skills-punchline {
+    text-align: center;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--feldgrau);
+}
+
+.skills-punchline p {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    color: var(--w4);
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.punch-accent {
+    color: var(--antique-brass);
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    #skills {
+        padding: 3rem 1rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+
+    .skill-tab-btn {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .skills-grid {
+        grid-template-columns: 1fr 1fr; /* 2 columns on small mobile */
+    }
+
+    .skill-level-label {
+        display: none; /* too cramped — bar alone tells the story */
+    }
+}

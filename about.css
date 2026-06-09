@@ -1,0 +1,387 @@
+/* ============================================================
+   ABOUT SECTION — about.css
+   Import this file after style.css:
+   <link rel="stylesheet" href="about.css">
+   ============================================================ */
+
+/* ── Section base ── */
+#about {
+    background: var(--tone-3);
+    color: var(--w2);
+    padding: 5rem 2rem;
+}
+
+/* ── Two-column wrapper: image left | content right ── */
+.about-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr; /* image slightly narrower */
+    gap: 4rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   LEFT: IMAGE
+   ============================================================ */
+.about-image {
+    position: relative;
+}
+
+/* Outer frame adds the decorative offset border */
+.image-frame {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.image-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+    /* Subtle green border matching your palette */
+    border: var(--border);
+    position: relative;
+    z-index: 1;
+}
+
+/* Decorative ghost border offset behind image */
+.image-accent {
+    position: absolute;
+    inset: 0;
+    border: var(--border);
+    border-radius: 1rem;
+    transform: translate(12px, 12px); /* offset to bottom-right */
+    z-index: 0;
+    opacity: 0.4;
+}
+
+/* ============================================================
+   RIGHT: CONTENT
+   ============================================================ */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ── Header block ── */
+.about-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.about-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--antique-brass);
+    font-weight: 600;
+}
+
+/* Override global .Tagline for about context — left-aligned here */
+.about-title {
+    text-align: left;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--cloud-milk);
+}
+
+/* ── Intro paragraphs ── */
+.about-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.about-intro p {
+    text-align: left;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    line-height: 1.8;
+    color: var(--w3);
+}
+
+/* ============================================================
+   TABS — Skills | Experience | Education
+   ============================================================ */
+.about-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ── Tab nav bar ── */
+.tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--feldgrau);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: var(--w4);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.6rem 1.4rem;
+    position: relative;
+    transition: color 0.2s ease;
+    /* Underline drawn via ::after so we control width precisely */
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; /* sits on top of the nav border */
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--antique-brass);
+    transition: width 0.25s ease;
+}
+
+/* Hover: underline grows in */
+.tab-btn:hover {
+    color: var(--wheat);
+}
+
+.tab-btn:hover::after {
+    width: 100%;
+}
+
+/* Active: full underline + bright text */
+.tab-btn.active {
+    color: var(--cloud-milk);
+}
+
+.tab-btn.active::after {
+    width: 100%;
+    background: var(--antique-brass);
+}
+
+/* ── Tab panels ── */
+.tab-panel {
+    display: none; /* hidden by default */
+    animation: fadeIn 0.25s ease;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   SKILLS PANEL — pill grid
+   ============================================================ */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.skill-tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--green);
+    border-radius: 2rem;         /* pill shape */
+    font-size: 0.85rem;
+    color: var(--wheat);
+    background: transparent;
+    letter-spacing: 0.04em;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.skill-tag:hover {
+    background: var(--green);
+    color: var(--cloud-milk);
+}
+
+/* ============================================================
+   TIMELINE — Experience & Education panels
+   ============================================================ */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+/* Vertical line running down the left */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--feldgrau);
+}
+
+.timeline-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    padding-bottom: 2rem;
+    position: relative;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Dot on the timeline line */
+.timeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--antique-brass);
+    border: 2px solid var(--tone-3);
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+    /* Pull back to sit on the line */
+    position: absolute;
+    left: -1.07rem;
+}
+
+.timeline-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    color: var(--antique-brass);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+}
+
+.timeline-role {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cloud-milk);
+}
+
+.timeline-company {
+    font-size: 0.85rem;
+    color: var(--w4);
+    font-style: italic;
+}
+
+.timeline-desc {
+    font-size: 0.88rem;
+    color: var(--w3);
+    line-height: 1.7;
+    text-align: left;
+    margin-top: 0.2rem;
+}
+
+/* ============================================================
+   SOCIAL BUTTONS
+   ============================================================ */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--feldgrau);
+    border-radius: 0.5rem;
+    color: var(--w3);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: transparent;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.social-btn:hover {
+    border-color: var(--antique-brass);
+    color: var(--wheat);
+    background: rgba(207, 159, 123, 0.08); /* antique-brass at low opacity */
+    transform: translateY(-2px);
+}
+
+.social-btn svg {
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet — stack into single column */
+@media (max-width: 900px) {
+    .about-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .image-frame img {
+        /* On mobile, don't force a portrait crop — let image breathe */
+        aspect-ratio: 3 / 2;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .about-title {
+        text-align: center;
+    }
+
+    .about-label {
+        text-align: center;
+    }
+
+    .about-intro p {
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .skills-grid {
+        justify-content: center;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #about {
+        padding: 3rem 1rem;
+    }
+
+    .tab-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.9rem;
+        letter-spacing: 0.05em;
+    }
+
+    .social-btn span {
+        /* Hide text labels on very small screens — icons only */
+        display: none;
+    }
+
+    .social-btn {
+        padding: 0.5rem 0.7rem;
+    }
+}

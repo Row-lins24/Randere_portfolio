@@ -1,0 +1,416 @@
+/* ============================================================
+   PORTFOLIO SECTION — portfolio.css
+   Link after style.css: <link rel="stylesheet" href="portfolio.css">
+   ============================================================ */
+
+/* ── Section base ── */
+#portfolio {
+    background: var(--b1);
+    color: var(--w2);
+    padding: 5rem 2rem;
+    overflow: hidden; /* prevent horizontal bleed from carousel */
+}
+
+/* ── Header ── */
+.portfolio-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Reuse .about-label from about.css — same pill label style */
+.portfolio-title {
+    text-align: center;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--cloud-milk);
+}
+
+.portfolio-subtitle {
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    color: var(--w4);
+    font-style: italic;
+    max-width: 55ch;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* ============================================================
+   CAROUSEL WRAPPER
+   ============================================================ */
+.carousel-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Track: only one slide visible at a time */
+.carousel-track {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    /* Height driven by slide content */
+}
+
+/* ============================================================
+   SLIDES
+   ============================================================ */
+.carousel-slide {
+    display: none; /* JS shows active slide */
+    width: 100%;
+    animation: slideFadeIn 0.35s ease;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+/* Hidden slides (revealed by See More) stay display:none until unlocked */
+.carousel-slide.slide-hidden {
+    display: none !important; /* overridden by JS when unlocked */
+}
+
+@keyframes slideFadeIn {
+    from { opacity: 0; transform: translateX(18px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 70 / 30 inner layout ── */
+.slide-inner {
+    display: grid;
+    grid-template-columns: 70fr 30fr; /* 70% image | 30% description */
+    min-height: 400px;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--feldgrau);
+}
+
+/* ============================================================
+   SLIDE IMAGE — 70%
+   ============================================================ */
+.slide-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--b2);
+}
+
+.slide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.slide-image:hover img {
+    transform: scale(1.03); /* subtle zoom on hover */
+}
+
+/* ── Mobile drawer pull tab — hidden on desktop ── */
+.drawer-tab {
+    display: none; /* shown only on mobile via media query */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(33, 38, 49, 0.88); /* --b1 with opacity */
+    backdrop-filter: blur(6px);
+    border: none;
+    color: var(--wheat);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    display: flex;               /* always flex for layout — toggled by media query visibility */
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: background 0.2s ease;
+}
+
+.drawer-tab svg {
+    transition: transform 0.3s ease;
+}
+
+.drawer-tab[aria-expanded="true"] svg {
+    transform: rotate(180deg); /* arrow flips when drawer is open */
+}
+
+/* ============================================================
+   SLIDE DESCRIPTION — 30%
+   ============================================================ */
+.slide-desc {
+    background: var(--b2);
+    border-left: 1px solid var(--feldgrau);
+    display: flex;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    /* Smooth drawer transition on mobile */
+    transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.slide-desc-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.project-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--antique-brass);
+    text-transform: uppercase;
+}
+
+.project-name {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 800;
+    color: var(--cloud-milk);
+    line-height: 1.2;
+}
+
+.project-tagline {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--antique-brass);
+    text-align: left;
+}
+
+.project-description {
+    font-size: 0.88rem;
+    color: var(--w3);
+    line-height: 1.75;
+    text-align: left;
+}
+
+/* ── Tech stack pills ── */
+.project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.stack-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--feldgrau);
+    border-radius: 2rem;
+    color: var(--w4);
+    letter-spacing: 0.05em;
+}
+
+/* ── Project action links ── */
+.project-links {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.proj-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.proj-btn:hover {
+    transform: translateY(-2px);
+}
+
+.proj-btn--live {
+    background: var(--antique-brass);
+    color: var(--b1);
+}
+
+.proj-btn--live:hover {
+    background: var(--wheat);
+}
+
+.proj-btn--code {
+    background: transparent;
+    color: var(--w3);
+    border: 1px solid var(--feldgrau);
+}
+
+.proj-btn--code:hover {
+    border-color: var(--antique-brass);
+    color: var(--wheat);
+}
+
+/* ============================================================
+   CAROUSEL NAVIGATION
+   ============================================================ */
+.carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.carousel-btn {
+    background: transparent;
+    border: 1px solid var(--feldgrau);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--w3);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.carousel-btn:hover:not(:disabled) {
+    border-color: var(--antique-brass);
+    color: var(--wheat);
+    background: rgba(207, 159, 123, 0.08);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ── Dots ── */
+.carousel-dots {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--feldgrau);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dot.active {
+    background: var(--antique-brass);
+    transform: scale(1.3);
+}
+
+/* ============================================================
+   SEE MORE BUTTON
+   ============================================================ */
+.see-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.see-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* Inherits .btn from style.css */
+}
+
+.see-more-btn svg {
+    transition: transform 0.3s ease;
+}
+
+/* When all slides are revealed, button changes to "See Less" */
+.see-more-btn.expanded svg {
+    transform: rotate(180deg);
+}
+
+/* Hide see-more when there's nothing more to show */
+.see-more-btn.hidden {
+    display: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* ── Tablet: ≤ 900px — slim description ── */
+@media (max-width: 900px) {
+    .slide-inner {
+        grid-template-columns: 65fr 35fr; /* give desc slightly more room */
+        min-height: 320px;
+    }
+
+    .slide-desc {
+        padding: 1.5rem 1rem;
+    }
+
+    .project-description {
+        /* Hide full description on tablet to avoid cramping */
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+/* ── Mobile: ≤ 650px — drawer layout ── */
+@media (max-width: 650px) {
+    #portfolio {
+        padding: 3rem 1rem;
+    }
+
+    /* Stack slide vertically: image on top, drawer slides up from bottom */
+    .slide-inner {
+        grid-template-columns: 1fr; /* single column */
+        grid-template-rows: auto auto;
+        min-height: unset;
+        position: relative;
+    }
+
+    .slide-image {
+        height: 260px;
+    }
+
+    /* Show the drawer pull tab on mobile */
+    .drawer-tab {
+        display: flex; /* override desktop display:none */
+    }
+
+    /* Description panel: hidden by default on mobile, revealed as drawer */
+    .slide-desc {
+        /* Start collapsed */
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.5rem;
+        border-left: none;
+        border-top: 1px solid var(--feldgrau);
+    }
+
+    /* JS adds .drawer-open to .slide-desc when tab is tapped */
+    .slide-desc.drawer-open {
+        max-height: 600px; /* large enough to never clip content */
+        padding: 1.5rem;
+    }
+
+    .project-description {
+        /* Remove clamp on mobile — user chose to see it */
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+    }
+
+    .carousel-btn {
+        width: 34px;
+        height: 34px;
+    }
+}

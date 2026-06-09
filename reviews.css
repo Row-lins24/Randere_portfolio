@@ -1,0 +1,256 @@
+/* ============================================================
+   REVIEWS SECTION — reviews.css
+   Link after style.css: <link rel="stylesheet" href="reviews.css">
+   ============================================================ */
+
+#reviews {
+    background: var(--tone-3);
+    color: var(--w2);
+    padding: 5rem 2rem;
+}
+
+/* ── Wrapper ── */
+.reviews-wrapper {
+    max-width: 860px; /* narrow — keeps quote lines readable */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* ── Header ── */
+.reviews-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+}
+
+.reviews-title {
+    text-align: center;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--cloud-milk);
+}
+
+/* ============================================================
+   CAROUSEL
+   ============================================================ */
+.reviews-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Track: clips to one slide at a time */
+.reviews-track {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Slides ── */
+.review-slide {
+    display: none;
+    animation: reviewFadeIn 0.4s ease;
+}
+
+.review-slide.active {
+    display: block;
+}
+
+@keyframes reviewFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Inner content — centred, generous padding ── */
+.review-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 3rem 2.5rem;
+    background: var(--b1);
+    border: 1px solid var(--feldgrau);
+    border-radius: 1.2rem;
+    text-align: center;
+    position: relative;
+}
+
+/* Decorative large quote mark behind content */
+.review-inner::before {
+    content: '\201C'; /* left double quotation mark */
+    position: absolute;
+    top: 1rem;
+    left: 2rem;
+    font-size: 8rem;
+    line-height: 1;
+    color: rgba(207, 159, 123, 0.08); /* antique-brass, very faint */
+    font-family: Georgia, serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── Stars ── */
+.stars {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.star {
+    font-size: 1.5rem;
+    color: var(--antique-brass);
+    /* Staggered entrance via JS — defined here */
+    display: inline-block;
+}
+
+/* ── Quote ── */
+.review-quote {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic;
+    color: var(--w2);
+    line-height: 1.85;
+    max-width: 62ch;
+    text-align: center;
+    font-weight: 400;
+    quotes: none; /* remove default browser quotes — we have ::before deco */
+}
+
+/* ── Reviewer ── */
+.reviewer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    /* Subtle separator above reviewer */
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--feldgrau);
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+}
+
+.reviewer-photo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--antique-brass);
+    flex-shrink: 0;
+}
+
+.reviewer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-align: left;
+}
+
+.reviewer-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--cloud-milk);
+}
+
+.reviewer-title {
+    font-size: 0.8rem;
+    color: var(--antique-brass);
+    font-style: italic;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.reviews-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.review-btn {
+    background: transparent;
+    border: 1px solid var(--feldgrau);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--w3);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease,
+                background 0.2s ease, transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.review-btn:hover:not(:disabled) {
+    border-color: var(--antique-brass);
+    color: var(--wheat);
+    background: rgba(207, 159, 123, 0.08);
+    transform: scale(1.08);
+}
+
+.review-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ── Dots ── */
+.review-dots {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.review-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--feldgrau);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease, width 0.3s ease;
+}
+
+/* Active dot stretches into a pill — subtle but distinct */
+.review-dot.active {
+    background: var(--antique-brass);
+    width: 24px;
+    border-radius: 4px;
+    transform: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+    #reviews {
+        padding: 3rem 1rem;
+    }
+
+    .review-inner {
+        padding: 2rem 1.2rem;
+        gap: 1.5rem;
+    }
+
+    .review-inner::before {
+        font-size: 5rem;
+        top: 0.5rem;
+        left: 1rem;
+    }
+
+    .review-quote {
+        font-size: 0.95rem;
+    }
+
+    .reviewer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .reviewer-info {
+        text-align: center;
+    }
+}

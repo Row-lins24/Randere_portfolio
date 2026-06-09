@@ -1,0 +1,437 @@
+/* ============================================================
+   ROOT VARIABLES — unchanged, your original palette kept
+   ============================================================ */
+:root {
+    --chinese-black: #0C1519;
+    --dark-jungle-green: #1F2716;
+    --feldgrau: #374B41;
+    --green: #395F51;
+    --jet: #3A3534;
+    --coffee: rgb(114,75,57);
+    --antique-brass: #CF9F7B;
+    --wheat: #E6CFA7;
+    --moss-velvet: #385144;
+    --cloud-milk: #f8f5f2;
+
+    --b1: #212631;
+    --b2: #373f4e;
+    --b3: #4e576a;
+    --b4: #667085;
+
+    --w1: #f0f1f5;
+    --w2: #e0e4e8;
+    --w3: #d1d6e0;
+    --w4: #bfc6d4;
+
+    /* FIX: CSS variable names starting with a number (--1, --2, etc.) are invalid.
+       Renamed to --tone-1 through --tone-4 and updated all references below. */
+    --tone-1: #e3d5ca;
+    --tone-2: #9f8e85;
+    --tone-3: #514136;
+    --tone-4: #2c2c26;
+
+    --border: 2px solid var(--jet);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    /* FIX: Moved font-family here from * so it cascades properly */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+        Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* FIX: Was `.html` (class selector) — must be `html` (element selector).
+   scroll-behavior: smooth had no effect before. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* FIX: Removed fixed `height: 100vh` on .container.
+   A fixed height clipped content and broke scrolling on tall pages.
+   Using min-height instead so the container grows with content. */
+.container {
+    width: 100%;          /* FIX: 100vw causes horizontal scrollbar; 100% is safer */
+    min-height: 100vh;
+    background: var(--b3);
+    color: var(--b1);
+    font-size: 1rem;      /* FIX: Was 2rem — made all text huge. Reset to 1rem base. */
+    /* FIX: Removed `//position: relative;` — double-slash is not valid CSS comment syntax */
+}
+
+p {
+    text-align: center;
+}
+
+/* --- Flex utilities --- */
+.flex {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    align-self: center;
+    /* FIX: Added flex-wrap so items don't overflow on small screens */
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.flex1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+    padding: .8rem 1.5rem;
+    border: 2px solid var(--wheat);
+    border-radius: .7rem;
+    background: var(--b2);
+    color: var(--wheat);
+    font-size: 1.1rem;    /* FIX: Was 1.5rem — disproportionate at base 2rem */
+    font-weight: 800;
+    outline: none;
+    cursor: pointer;
+    /*margin: 1rem;*/
+    /* FIX: Added transition for hover feedback */
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+    /* FIX: Added hover state — buttons had zero visual feedback */
+    background: var(--wheat);
+    color: var(--b1);
+    transform: translateY(-2px);
+}
+
+.btn2 {
+    background: var(--wheat);
+    color: var(--b1);
+}
+
+.btn2:hover {
+    background: var(--b2);
+    color: var(--wheat);
+}
+
+.cta {
+    gap: 2rem;
+}
+
+/* ============================================================
+   IMAGE
+   ============================================================ */
+.image img {
+    border: none;
+    border-radius: 1.7rem;
+    /* FIX: Added max-width so image doesn't overflow its container on small screens */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* FIX: Give the image a defined size — it had none, so it either collapsed or overflowed */
+    width: clamp(200px, 30vw, 400px);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+    width: 100%;
+    height: fit-content;
+    background: var(--b1);
+    color: var(--wheat);
+    padding: 1rem 2rem;   /* FIX: Reduced padding — 2rem all sides made header too tall */
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 100;         /* FIX: Added z-index so header stays above sections on scroll */
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+    padding: .5rem 1rem;  /* FIX: Reduced padding, was pushing nav too wide */
+    background: var(--b2);
+    border-radius: .7rem;
+}
+
+ul li {
+    list-style-type: none;
+}
+
+ul li a {
+    text-decoration: none;
+    padding: .5rem 1rem;  /* FIX: Was 1.7rem — caused overflow in nav on medium screens */
+    color: var(--wheat);
+    font-size: 0.9rem;    /* FIX: Was 1.2rem — at base 2rem this was enormous */
+    text-transform: uppercase;
+    /* FIX: Added transition for hover */
+    transition: color 0.2s ease;
+    display: inline-block;
+}
+
+ul li a:hover {
+    /* FIX: Added hover state — nav links had no feedback */
+    color: var(--antique-brass);
+}
+
+/* ============================================================
+   MAIN CONTENT WRAPPER
+   ============================================================ */
+.main1 {
+    width: 90%;
+    height: auto;
+    background: var(--b2);
+    margin: 0 auto;
+    /* FIX: Added bottom margin so footer doesn't sit directly on last section */
+    margin-bottom: 2rem;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section {
+    padding: 4rem 2rem;   /* FIX: Was 2rem — too cramped; sections need breathing room */
+    width: 100%;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero-content {
+    /* FIX: Commented-out background properties removed — invalid //comment syntax in CSS */
+    color: var(--cloud-milk);
+    padding: 4rem 2rem;
+    min-height: 30vh;     /* FIX: Give hero a minimum height so it feels like a hero */
+}
+
+.name {
+    color: var(--antique-brass);
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: monospace;
+}
+
+.role {
+    color: var(--wheat);
+    /* FIX: Clamped font-size — 5rem was fine on desktop but broke on mobile */
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;     /* FIX: 1200 is not a valid font-weight value; max is 900 */
+    font-family: cursive;
+}
+
+.descr {
+    font-style: italic;
+    /* FIX: Was 1.3rem — fine but `clamp` makes it responsive */
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    max-width: 65ch;      /* FIX: Constrain line length for readability */
+    line-height: 1.7;     /* FIX: Added line-height for italic paragraph legibility */
+}
+
+/* ============================================================
+   TAGLINE HEADINGS
+   ============================================================ */
+.Tagline {
+    color: var(--cloud-milk);
+    font-family: Roboto, sans-serif; /* FIX: Added sans-serif fallback */
+    text-transform: uppercase;
+    width: 100%;
+    text-align: center;
+    margin: 2rem auto;
+    /* FIX: Added font-size — it was inheriting container's 2rem; make it intentional */
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    letter-spacing: 0.2em; /* FIX: Spaced uppercase taglines look more intentional */
+}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+#about {
+    background: var(--tone-3);  /* FIX: was var(--3) — invalid variable name */
+    color: var(--w2);
+}
+
+#about .description {
+    /* FIX: Constrain the text block width inside the flex layout */
+    max-width: 55ch;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+#about .description h3 {
+    font-size: 1.4rem;
+    color: var(--antique-brass);
+}
+
+#about .description p {
+    text-align: left;     /* FIX: About paragraphs read better left-aligned */
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* FIX: .flex1m was used in HTML but never defined — caused stat layout to break */
+.flex1m {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+}
+
+.stats {
+    /* FIX: Added wrap and gap so stats don't overflow on mobile */
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1rem 0;
+}
+
+.stat-item {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: var(--antique-brass);
+}
+
+.stat-item p {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--w2);
+    text-align: center;
+}
+
+/* ============================================================
+   SECTION BACKGROUNDS — your originals kept, fixed var names
+   ============================================================ */
+#skills {
+    background: var(--tone-4);  /* FIX: was var(--4) */
+    color: var(--w1);
+}
+
+#services {
+    background: var(--tone-2);  /* FIX: was var(--2) */
+    color: var(--tone-4);
+}
+
+#reviews {
+    background: var(--tone-3);  /* FIX: was var(--3) */
+    color: var(--w2);
+}
+
+#contact {
+    background: var(--tone-1);  /* FIX: was var(--1) */
+    color: var(--tone-4);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    /* FIX: Removed `width: 100vw` — causes horizontal scrollbar.
+       Also removed `position: sticky; bottom: 0` — sticky footer
+       overlapped content and made it unreadable while scrolling. */
+    width: 100%;
+    height: fit-content;
+    background: var(--b1);
+    color: var(--wheat);
+    padding: 3rem;
+    text-align: center;
+    /* FIX: Added display:flex column layout for footer items */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.footer a {
+    /* FIX: Footer link had no styling — easy to miss */
+    color: var(--antique-brass);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.footer a:hover {
+    color: var(--wheat);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* --- Tablet: ≤ 900px --- */
+@media (max-width: 900px) {
+    /* FIX: Header stacks vertically on tablet so nav isn't squished */
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    /* FIX: Nav links wrap rather than overflow */
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* FIX: About section stacks image above text */
+    #about .flex {
+        flex-direction: column;
+    }
+
+    .main1 {
+        width: 95%;
+    }
+}
+
+/* --- Mobile: ≤ 600px --- */
+@media (max-width: 600px) {
+    /* FIX: Nav links reduce padding on mobile */
+    ul li a {
+        padding: .3rem .6rem;
+        font-size: 0.8rem;
+    }
+
+    .hero-content {
+        padding: 2rem 1rem;
+        min-height: 50vh;
+    }
+
+    /* FIX: CTA buttons stack vertically on small screens */
+    .cta.flex {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .btn {
+        width: 100%;
+        margin: 0.3rem auto;
+    }
+
+    .section {
+        padding: 3rem 1rem;
+    }
+
+    .stats {
+        justify-content: center;
+    }
+}
+
+/* --- Large screens: ≥ 1400px --- */
+@media (min-width: 1400px) {
+    .main1 {
+        max-width: 1300px; /* FIX: Prevent content from stretching too wide on 4K */
+    }
+}
